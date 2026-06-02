@@ -1,0 +1,88 @@
+.table {
+  background: white;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+/* Patient Records responsive layout
+   - >= md: default Bootstrap table
+   - sm/md: horizontal scroll (via .table-responsive)
+   - < sm: stacked "card" rows using data-labels
+*/
+
+.patient-table-wrap {
+  width: 100%;
+}
+
+.patient-table td:last-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .patient-table-wrap {
+    overflow-x: visible;
+  }
+
+  .patient-table {
+    border: 0;
+  }
+
+  .patient-table thead {
+    display: none;
+  }
+
+  .patient-table tbody,
+  .patient-table tr,
+  .patient-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .patient-table tr {
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-radius: 12px;
+    background: #fff;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .patient-table td {
+    border: 0;
+    padding: 8px 0;
+    text-align: left;
+  }
+
+  .patient-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.65);
+    margin-bottom: 2px;
+  }
+
+  .patient-table td[data-label="Actions"] {
+    padding-top: 10px;
+  }
+
+  .patient-table td[data-label="Actions"]::before {
+    margin-bottom: 8px;
+  }
+
+  .patient-table td[data-label="Actions"] .btn {
+    width: 100%;
+  }
+
+  .patient-table td[data-label="Actions"] .btn + .btn {
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .patient-table td:last-child {
+    min-width: 150px;
+  }
+}

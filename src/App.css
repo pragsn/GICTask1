@@ -1,0 +1,23 @@
+body {
+  background-color: #f8f9fa;
+}
+
+a {
+  text-decoration: none;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+}
